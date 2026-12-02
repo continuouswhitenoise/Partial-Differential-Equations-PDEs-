@@ -1610,31 +1610,42 @@ footer {
 
 <!-- METHOD 1: USING THE IBP FORMULA -->
 
-<section class="slide">
-  <div class="content">
-    <div class="method-kicker">Method 1: Using the IBP Formula</div>
-    <h2>Choosing the Factors</h2>
+<div class="method-kicker">Method 1: Using the IBP Formula</div>
 
-    <div class="bigidea">
-      <strong>Key Idea:</strong> Choose the factors so that differentiating one
-      and integrating the other produces a simpler integral.
-    </div>
+<h2>Procedure</h2>
 
-    <ol>
-      <li>Write the integrand as a product and assign the factors to \(u\) and \(dv\).</li>
-      <li>Differentiate \(u\) to find \(du\), and integrate \(dv\) to find \(v\).</li>
-      <li>Substitute into the formula, then evaluate the remaining integral.</li>
-    </ol>
+<p>
+  Integration by parts is useful when an integrand can be expressed
+  as a product of functions. The method transfers differentiation
+  from one factor to another, ideally producing a simpler integral.
+</p>
 
-    <div class="formula">
-      <div class="math">
-        \(
-        \displaystyle \int u\,dv=uv-\int v\,du
-        \)
-      </div>
-    </div>
-  </div>
-</section>
+<ol>
+  <li>
+    <strong>Identify a product.</strong>
+    Express the integrand as a product of two functions, assigning
+    one to \(u\) and the other to \(dv\).
+  </li>
+  <li>
+    <strong>Choose \(u\) strategically.</strong>
+    When possible, choose \(u\) so that successive derivatives
+    simplify it, ideally eventually becoming zero.
+  </li>
+  <li>
+    <strong>Apply the formula and repeat if necessary.</strong>
+    Evaluate the resulting integral. If it can be simplified further
+    using integration by parts, repeat the process.
+  </li>
+</ol>
+
+<div class="math-display">
+  \[
+    \underbrace{\int u\,dv}_{\text{Original integral}}
+    =
+    uv-
+    \underbrace{\int v\,du}_{\text{Simpler integral}}
+  \]
+</div>
 
 <!-- SLIDE 11 -->
 
