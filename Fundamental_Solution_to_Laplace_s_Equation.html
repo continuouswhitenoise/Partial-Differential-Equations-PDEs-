@@ -338,6 +338,28 @@ p {
 
 .procedure-list strong { color: var(--pale); }
 
+.procedure-example {
+  margin-top: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid var(--blue);
+  background: rgba(181, 140, 255, 0.07);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9em;
+}
+
+.liate-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.45rem 0;
+}
+
+.liate-list li {
+  white-space: nowrap;
+}
+
 .procedure-formula {
   margin: 14px 0 0;
   padding: 22px 30px;
@@ -1491,49 +1513,65 @@ footer {
 <section class="slide procedure-slide">
   <div class="content">
 
-    <div class="method-kicker">Method 1: Using the IBP Formula</div>
+<div class="method-kicker">Method 1: Using the IBP Formula</div>
 
-    <h2>Procedure</h2>
+<h2>Procedure</h2>
 
-    <p class="procedure-intro">
-      Integration by parts is useful when an integrand can be expressed
-      as a product of functions. The method transfers differentiation
-      from one factor to another, ideally producing a simpler integral.
-    </p>
+<ol class="procedure-list">
+  <li>
+    <strong>Identify a product.</strong>
+    Express the integrand as a product of two functions.
 
-    <ol class="procedure-list">
-      <li>
-        <strong>Identify a product.</strong>
-        Identify an integrand as a product of two functions.
-      </li>
-
-      <li>
-        <strong>Choose \(u\) strategically.</strong>
-        When possible, choose \(u\) so that successive derivatives
-        simplify it, ideally eventually becoming zero. A Rule-of-thumb is to use LIATE!
-      </li>
-
-      <li>
-        <strong>Apply the formula and repeat if necessary.</strong>
-        If one instanct of IBP does not simplify the integral, repeat the process.
-      </li>
-    </ol>
-
-    <div class="formula final-formula procedure-formula">
-      <div class="math">
-        \(
-        \displaystyle
-        \underbrace{\int u\,dv}_{\text{Original integral}}
-        =
-        uv-
-        \underbrace{\int v\,du}_{\text{Simpler integral}}
-        \)
-      </div>
+    <div class="procedure-example">
+      For example:
+      \[
+        \int x\sin(x)\,dx,
+        \qquad
+        \int x^2e^x\,dx
+      \]
     </div>
+  </li>
 
+  <li>
+    <strong>Choose \(u\) strategically.</strong>
+    Choose \(u\) so that successive derivatives simplify the expression,
+    or even better, it eventually becomes zero.
+
+    <div class="procedure-example">
+      A useful rule of thumb is <strong>LIATE</strong>:
+      <ul class="liate-list">
+        <li><strong>L</strong> — Logarithmic</li>
+        <li><strong>I</strong> — Inverse trigonometric</li>
+        <li><strong>A</strong> — Algebraic</li>
+        <li><strong>T</strong> — Trigonometric</li>
+        <li><strong>E</strong> — Exponential</li>
+      </ul>
+      For example, with \(x\sin(x)\), choose \(u=x\) and
+      \(dv=\sin(x)\,dx\).
+    </div>
+  </li>
+
+  <li>
+    <strong>Apply the formula and repeat if necessary.</strong>
+    Evaluate the resulting integral. If it can be simplified further
+    using integration by parts, repeat the process.
+  </li>
+</ol>
+
+<div class="formula final-formula procedure-formula">
+  <div class="math">
+    \(
+    \displaystyle
+    \underbrace{\int u\,dv}_{\text{Original integral}}
+    =
+    uv-
+    \underbrace{\int v\,du}_{\text{Simpler integral}}
+    \)
   </div>
-</section>
+</div>
 
+</div>
+</section>
 <!-- SLIDE 11 -->
 
 <section class="slide">
