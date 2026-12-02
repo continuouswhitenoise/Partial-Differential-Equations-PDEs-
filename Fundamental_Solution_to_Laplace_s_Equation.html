@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Integration Techniques</title>
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Integration by Parts | AP Calculus BC</title>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 
@@ -370,6 +369,279 @@ p {
   line-height: 1.5;
 }
 
+/* One-step-per-slide procedure layout */
+
+.procedure-step-slide .content {
+  width: min(1450px, 100%);
+}
+
+.procedure-step-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.procedure-step-label span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(181,140,255,.65);
+  border-radius: 50%;
+  background: rgba(128,82,201,.18);
+  color: #f7f2ff;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.procedure-step-slide h2 {
+  max-width: 1250px;
+  margin-bottom: 20px;
+}
+
+.procedure-step-slide .procedure-intro {
+  max-width: 1120px;
+  font-size: clamp(24px, 2.15vw, 32px);
+  line-height: 1.55;
+  margin: 10px 0 28px;
+}
+
+.procedure-example-large {
+  width: min(1120px, 100%);
+  margin-top: 20px;
+  padding: 30px 36px;
+  font-size: clamp(23px, 2vw, 29px);
+  line-height: 1.55;
+}
+
+.procedure-example-large .math {
+  margin: 14px 0 0;
+  padding: 8px 0;
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+
+.liate-list-large {
+  gap: 12px 28px;
+  margin: 18px 0 22px;
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+
+.procedure-example-note {
+  margin: 18px 0 0;
+  color: var(--text);
+  font-size: clamp(22px, 1.9vw, 28px);
+}
+
+.procedure-formula-large {
+  width: min(1250px, 100%);
+  margin-top: 34px;
+  padding: 42px 38px;
+}
+
+.procedure-formula-large .math {
+  font-size: clamp(38px, 4vw, 58px);
+}
+
+@media(max-width:720px) {
+  .procedure-step-label { font-size: 12px; }
+  .procedure-step-label span {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+  .procedure-step-slide .procedure-intro { font-size: 19px; }
+  .procedure-example-large { padding: 20px 18px; font-size: 18px; }
+  .procedure-example-large .math { font-size: 25px; }
+  .liate-list-large { font-size: 16px; gap: 8px 14px; }
+  .procedure-example-note { font-size: 18px; }
+  .procedure-formula-large { padding: 22px 12px; }
+  .procedure-formula-large .math { font-size: 25px; }
+}
+
+.strategy-summary-slide .content {
+  width: min(1280px, 100%);
+}
+
+.strategy-summary-slide h2 {
+  margin-bottom: 30px;
+}
+
+.strategy-summary-list {
+  display: grid;
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.strategy-summary-list li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(181,140,255,.2);
+}
+
+.strategy-summary-number {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(181,140,255,.55);
+  border-radius: 50%;
+  color: #f7f2ff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.strategy-summary-list strong {
+  display: block;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.25;
+}
+
+.strategy-summary-list p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.45;
+}
+
+@media(max-width:720px) {
+  .strategy-summary-list li {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .strategy-summary-number {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+}
+  font-weight: 800;
+}
+
+.strategy-summary-list strong {
+  display: block;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.25;
+}
+
+.strategy-summary-list p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.45;
+}
+
+@media(max-width:720px) {
+  .strategy-summary-list li {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .strategy-summary-number {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+}
+
+/* Staged tabular example reveal */
+.tabular-reveal-row .tabular-value {
+  display: inline-block; opacity: 0; visibility: hidden; transform: translateY(12px);
+}
+.tabular-reveal-row.revealed .tabular-value {
+  visibility: visible; animation: tabularValueIn .65s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes tabularValueIn {
+  from { opacity: 0; transform: translateY(12px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.tabular-calculation {
+  opacity: 0; visibility: hidden; transform: translateY(16px);
+  transition: opacity .45s ease, transform .45s ease, visibility .45s;
+}
+.tabular-calculation.revealed { opacity: 1; visibility: visible; transform: translateY(0); }
+.tabular-calculation.revealed .math mjx-container,
+.tabular-calculation.revealed .final-formula {
+  animation: mathIn .8s cubic-bezier(.2,.75,.25,1) both;
+}
+.tabular-controls { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+.tabular-instruction { color: var(--muted); font-size: clamp(14px, 1.25vw, 18px); }
+
+
+/* Formula reference slide */
+.ibp-formula-reference-slide .content { width: min(1320px, 100%); }
+.ibp-formula-reference-slide h2 { margin-bottom: 28px; }
+.ibp-reference-stack { width: 100%; display: grid; gap: 22px; }
+.ibp-reference-item {
+  padding: 20px 26px; border: 1px solid rgba(181,140,255,.30);
+  border-radius: 16px; background: rgba(35,24,56,.46);
+}
+.ibp-reference-label {
+  margin-bottom: 12px; color: var(--blue);
+  font: 800 13px "Manrope", sans-serif; letter-spacing: .12em; text-transform: uppercase;
+}
+.ibp-reference-item .math { margin: 0; font-size: clamp(27px, 2.8vw, 40px); line-height: 1.5; text-align: center; }
+
+/* Keep all LIATE terms together on one line. */
+.liate-list-large {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  flex-wrap: nowrap; align-items: center; gap: 8px; width: 100%;
+  font-size: clamp(13px, 1.35vw, 19px);
+}
+.liate-list-large li { white-space: nowrap; margin: 0; }
+
+/* Reveal the Method 1 worked example one step per click. */
+.method1-example-step { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.method1-example-step.revealed {
+  opacity: 1; transform: translateY(0); pointer-events: auto;
+  animation: method1StepReveal .55s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes method1StepReveal {
+  from { opacity: 0; transform: translateY(14px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.method1-reveal-controls { width: min(1180px, 100%); margin: 16px auto 0; }
+
+/* Compact final tabular example to prevent horizontal overflow. */
+.tabular-example-slide .content { width: min(1280px, 100%); min-width: 0; }
+.tabular-example-layout {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(12px, 1.7vw, 24px); min-width: 0;
+}
+.tabular-example-layout .tablewrap, .tabular-calculation { min-width: 0; max-width: 100%; }
+.tabular-example-layout table { font-size: clamp(17px, 1.65vw, 24px); table-layout: fixed; }
+.tabular-example-layout th, .tabular-example-layout td { padding: clamp(7px, .8vw, 12px) clamp(5px, .6vw, 9px); }
+.tabular-example-layout th { font-size: clamp(9px, .8vw, 12px); }
+.tabular-calculation { gap: 12px; }
+.tabular-calculation .math { font-size: clamp(16px, 1.5vw, 22px); line-height: 1.35; overflow-wrap: anywhere; }
+.tabular-calculation .final-formula { padding: 10px 12px !important; }
+.tabular-calculation .final-formula .math { font-size: clamp(15px, 1.4vw, 21px); }
+.tabular-example-slide .example-title { font-size: clamp(30px, 3vw, 44px); }
+@media(max-width:900px) {
+  .liate-list-large { font-size: 13px; gap: 4px; }
+  .tabular-example-layout { grid-template-columns: 1fr; }
+  .tabular-example-layout table { max-width: 100%; }
+}
+@media(max-width:720px) {
+  .ibp-reference-item { padding: 14px 12px; }
+  .ibp-reference-item .math { font-size: 22px; }
+  .liate-list-large { font-size: 10px; gap: 2px; }
+  .liate-list-large li { white-space: nowrap; }
+  .tabular-example-slide .content { width: 100%; }
+  .tabular-example-layout table { font-size: 17px; }
+  .tabular-calculation .math { font-size: 16px; }
+}
+
 /* Notation layout */
 
 .notation-stack {
@@ -717,18 +989,18 @@ p {
 }
 
 .steps {
-  width: 100%;
+  width: min(1180px, 88%);
   display: grid;
-  grid-template-rows: repeat(3, minmax(clamp(76px, 9vh, 100px), auto));
+  grid-template-rows: repeat(3, minmax(clamp(68px, 8vh, 88px), auto));
   gap: 0;
-  margin: 22px auto;
-  padding: 18px 30px;
-  min-height: 320px;
+  margin: 18px auto;
+  padding: 12px 24px;
+  min-height: 270px;
   align-items: center;
   justify-items: center;
-  background: rgba(35,24,56,.78);
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  background: transparent;
+  border: 1px solid rgba(181,140,255,.16);
+  border-radius: 16px;
 }
 
 .step {
@@ -741,8 +1013,8 @@ p {
   min-height: clamp(76px, 9vh, 100px);
   padding: 12px 8px;
   font-family: "Cambria Math", Georgia, serif;
-  font-size: clamp(30px,3.1vw,44px);
-  line-height: 1.35;
+  font-size: clamp(27px,2.8vw,40px);
+  line-height: 1.3;
   color: #fff;
   text-align: center;
 }
@@ -753,7 +1025,6 @@ p {
   display: inline-block;
   animation: mathDraw .95s cubic-bezier(.2,.75,.25,1) both;
 }
-
 @keyframes mathDraw {
   0% { clip-path: inset(0 100% 0 0); opacity: .25; filter: blur(2px); }
   100% { clip-path: inset(0 0 0 0); opacity: 1; filter: blur(0); }
@@ -1253,7 +1524,7 @@ footer {
 }
 
 @media(max-width:720px) {
-  header { padding: 0 16px; }
+    header { padding: 0 16px; }
   .hint { display: none; }
   .slide { padding: 26px 22px 30px; }
 
@@ -1305,431 +1576,555 @@ footer {
   .procedure-formula { padding: 14px 10px; }
   .procedure-formula .math { font-size: 24px; }
 }
+
+.method1-example-steps {
+  width: min(1180px, 100%);
+  margin: 24px auto 0;
+  display: grid;
+  gap: 14px;
+}
+.method1-example-step {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(181,140,255,.2);
+}
+.method1-example-number {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(181,140,255,.6);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 19px;
+}
+.method1-example-copy h3 {
+  margin: 0 0 5px;
+  font-size: clamp(21px, 1.9vw, 27px);
+}
+.method1-example-copy p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.4;
+}
+.method1-example-math {
+  margin: 7px 0;
+  color: var(--text);
+  font-size: clamp(22px, 2vw, 29px);
+}
+.method1-example-note { color: var(--pale) !important; }
+@media(max-width:720px) {
+  .method1-example-step { grid-template-columns: 38px minmax(0,1fr); gap: 12px; padding: 10px 4px; }
+  .method1-example-number { width: 34px; height: 34px; font-size: 16px; }
+}
+
+/* Final slide compact layout overrides */
+.tabular-example-slide .content { width: min(1280px, 100%); min-width: 0; }
+.tabular-example-layout {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(12px, 1.7vw, 24px); min-width: 0;
+}
+.tabular-example-layout .tablewrap, .tabular-calculation { min-width: 0; max-width: 100%; }
+.tabular-example-layout table { font-size: clamp(17px, 1.65vw, 24px); table-layout: fixed; }
+.tabular-example-layout th, .tabular-example-layout td { padding: clamp(7px, .8vw, 12px) clamp(5px, .6vw, 9px); }
+.tabular-example-layout th { font-size: clamp(9px, .8vw, 12px); }
+.tabular-calculation { gap: 12px; }
+.tabular-calculation .math { font-size: clamp(16px, 1.5vw, 22px); line-height: 1.35; overflow-wrap: anywhere; }
+.tabular-calculation .final-formula { padding: 10px 12px !important; }
+.tabular-calculation .final-formula .math { font-size: clamp(15px, 1.4vw, 21px); }
+.tabular-example-slide .example-title { font-size: clamp(30px, 3vw, 44px); }
+@media(max-width:900px) {
+  .tabular-example-layout { grid-template-columns: 1fr; }
+  .tabular-example-layout table { max-width: 100%; }
+}
+@media(max-width:720px) {
+  .tabular-example-slide .content { width: 100%; }
+  .tabular-example-layout table { font-size: 17px; }
+  .tabular-calculation .math { font-size: 16px; }
+}
+
+
+
+/* Final requested refinements: slides 2, 11, 12, and 13. */
+.examples-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 1.5vw, 22px);
+  width: 100%;
+  white-space: nowrap;
+  font-size: clamp(18px, 1.8vw, 26px);
+  line-height: 1.35;
+}
+.examples-inline span { flex: 0 1 auto; white-space: nowrap; }
+.examples-inline mjx-container { margin: 0 !important; }
+
+/* Give every LIATE term enough room; in particular, prevent I and A colliding. */
+.liate-list-large {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 30px;
+  width: 100%;
+  font-size: clamp(15px, 1.35vw, 19px);
+}
+.liate-list-large li {
+  min-width: 0;
+  margin: 0;
+  white-space: normal;
+  line-height: 1.4;
+}
+
+/* Make the Step Three formula display more compact. */
+.procedure-formula-large {
+  width: min(1050px, 100%);
+  margin-top: 22px;
+  padding: 22px 28px;
+}
+.procedure-formula-large .math {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.4;
+}
+
+@media(max-width:720px) {
+  .examples-inline { gap: 7px; font-size: 12px; }
+  .liate-list-large { grid-template-columns: 1fr; font-size: 14px; gap: 6px; }
+  .procedure-formula-large { padding: 18px 12px; }
+  .procedure-formula-large .math { font-size: 24px; }
+}
+
 </style>
 </head>
-
 <body>
 <div class="deck">
-
 <header>
-  <div class="brand">
-    <span class="dot"></span>
+<div class="brand">
+<span class="dot"></span>
     Integration Techniques: Integration by Parts
   </div>
-  <div>AP Calculus BC</div>
+<div>AP Calculus BC</div>
 </header>
-
 <main>
-
 <!-- SLIDE 1 -->
-
 <section class="slide active title-slide">
-  <div class="content title-content">
-    <div class="eyebrow">AP CALCULUS BC</div>
-    <h1>Integration<br>Techniques</h1>
-  </div>
+<div class="content title-content">
+<div class="eyebrow">AP CALCULUS BC</div>
+<h1>Integration<br/>Techniques</h1>
+</div>
 </section>
-
 <!-- SLIDE 2 -->
-
 <section class="slide">
-  <div class="content">
-    <h2>Undoing Differentiation</h2>
+<div class="content">
+<h2>Undoing Differentiation</h2>
+<div class="bigidea">
+<strong>Big Idea:</strong> Integration undoes differentiation.
 
-    <div class="bigidea">
-      <strong>Big Idea:</strong> Integration undoes differentiation.
-  
     </div>
-
-    <div class="math">
+<div class="math">
       \(
       \displaystyle
-      \underbrace{\frac{df}{dx}}_{\text{rate of change}}
-      \;\longrightarrow\;
-      \underbrace{f}_{\text{original function}}
+      \underbrace{u'}_{\text{rate of change}}
+      \;\overset{\int}{\longrightarrow}\;
+      \underbrace{u}_{\text{original function}}
       \)
     </div>
-
-    <p>This process relies on knowing <em>antiderivatives</em>.</p>
-  </div>
+<p>This process relies on knowing <em>antiderivatives</em>.</p>
+</div>
 </section>
-
 <!-- SLIDE 3 -->
-
 <section class="slide">
-  <div class="content">
-    <h2>Common integration techniques</h2>
-
-    <p>
+<div class="content">
+<h2>Common integration techniques</h2>
+<p>
       Different integrals call for different strategies. Here are several
       tools we will encounter in calculus.
     </p>
-
-    <div class="technique-list">
-      <div class="technique-item">
-        <span class="technique-bullet">•</span>
-        <h3>Direct integration</h3>
-      </div>
-
-      <div class="technique-item">
-        <span class="technique-bullet">•</span>
-        <h3>U-substitution</h3>
-      </div>
-
-      <div class="technique-item" id="ibp-card">
-        <span class="technique-bullet">•</span>
-        <h3>Integration by parts</h3>
-      </div>
-
-      <div class="technique-item">
-        <span class="technique-bullet">•</span>
-        <h3>Trigonometric substitution</h3>
-      </div>
-
-      <div class="technique-item">
-        <span class="technique-bullet">•</span>
-        <h3>Partial fraction decomposition</h3>
-      </div>
-
-      <div class="technique-item">
-        <span class="technique-bullet">•</span>
-        <h3>Improper integrals</h3>
-      </div>
-    </div>
-  </div>
+<div class="technique-list">
+<div class="technique-item">
+<span class="technique-bullet">•</span>
+<h3>Direct integration</h3>
+</div>
+<div class="technique-item">
+<span class="technique-bullet">•</span>
+<h3>U-substitution</h3>
+</div>
+<div class="technique-item" id="ibp-card">
+<span class="technique-bullet">•</span>
+<h3>Integration by parts</h3>
+</div>
+<div class="technique-item">
+<span class="technique-bullet">•</span>
+<h3>Trigonometric substitution</h3>
+</div>
+<div class="technique-item">
+<span class="technique-bullet">•</span>
+<h3>Partial fraction decomposition</h3>
+</div>
+<div class="technique-item">
+<span class="technique-bullet">•</span>
+<h3>Improper integrals</h3>
+</div>
+</div>
+</div>
 </section>
-
 <!-- SLIDE 4 -->
-
 <section class="slide">
-  <div class="content">
-    <div class="method-kicker">Integration by Parts (IBP)</div>
-
-    <div class="bigidea">
-      <strong>Big Idea:</strong> Undoing the <em>product rule</em>.
+<div class="content">
+<div class="method-kicker">Integration by Parts (IBP)</div>
+<div class="bigidea">
+<strong>Big Idea:</strong> Undoing the <em>product rule</em>.
     </div>
-
-    <p>
-      Recall the product rule. If \(f\) and \(g\) be continuously
+<p>
+      Recall the product rule. If \(u\) and \(v\) are continuously
       differentiable on \([a,b]\):
     </p>
-
-    <div class="notation-stack">
-      <div class="notation-row">
-        <div class="notation-label">Differential Notation</div>
-        <div class="math notation-formula">
+<div class="notation-stack">
+<div class="notation-row">
+<div class="notation-label">Differential Notation</div>
+<div class="math notation-formula">
           \(
           \displaystyle
-          \frac{d}{dx}[fg]
+          \frac{d}{dx}[uv]
           =
-          \frac{df}{dx}g+f\frac{dg}{dx}
+          \frac{du}{dx}v+u\frac{dv}{dx}
           \)
         </div>
-      </div>
-
-      <div class="notation-row">
-        <div class="notation-label">Leibniz Notation</div>
-        <div class="math notation-formula">
+</div>
+<div class="notation-row">
+<div class="notation-label">Leibniz Notation</div>
+<div class="math notation-formula">
           \(
           \displaystyle
-          (fg)'=f'g+fg'
+          (uv)'=u'v+uv'
           \)
         </div>
-      </div>
-    </div>
-  </div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- SLIDES 5–8: SHARED DERIVATION EQUATION -->
-
 <section class="slide" id="derivation-build">
-  <div class="content derivation-content">
-
-    <div class="method-kicker">Obtaining a Formula</div>
-
-    <div class="derivation-stepper" aria-label="Derivation steps">
-      <div class="derivation-step active"><span class="derivation-step-number">1</span><span class="derivation-step-label">Take the Product Rule</span></div>
-      <div class="derivation-step"><span class="derivation-step-number">2</span><span class="derivation-step-label">Integrate Both Sides</span></div>
-      <div class="derivation-step"><span class="derivation-step-number">3</span><span class="derivation-step-label">Apply the FTC</span></div>
-      <div class="derivation-step"><span class="derivation-step-number">4</span><span class="derivation-step-label">Rearrange Terms</span></div>
-    </div>
-
-    <div class="derivation-equation">
-      <div class="equation-build" id="product-equation">
-        <span class="lhs-slot">
-          <span class="lhs-state lhs-product">\((fg)'\)</span>
-          <span class="lhs-state lhs-integrated">
-            <span class="build-addition integral-addition">\(\displaystyle \int_a^b\)</span>
-            <span class="equation-term">\(\displaystyle (fg)'\)</span>
-            <span class="build-addition dx-addition">\(\,dx\)</span>
-          </span>
-          <span class="lhs-state lhs-ftc">\(\displaystyle \left.fg\right|_a^b\)</span>
-        </span>
-        <span class="equation-operator">=</span>
-        <span class="build-addition integral-addition">\(\displaystyle \int_a^b\)</span>
-        <span class="equation-term">\(\displaystyle f'g\)</span>
-        <span class="build-addition dx-addition">\(\,dx\)</span>
-        <span class="equation-operator">+</span>
-        <span class="build-addition integral-addition">\(\displaystyle \int_a^b\)</span>
-        <span class="equation-term">\(\displaystyle fg'\)</span>
-        <span class="build-addition dx-addition">\(\,dx\)</span>
-      </div>
-
-      <div class="equation-final-state" aria-hidden="true">
-        <div class="math sm">
+<div class="content derivation-content">
+<div class="method-kicker">Obtaining a Formula</div>
+<div aria-label="Derivation steps" class="derivation-stepper">
+<div class="derivation-step active"><span class="derivation-step-number">1</span><span class="derivation-step-label">Take the Product Rule</span></div>
+<div class="derivation-step"><span class="derivation-step-number">2</span><span class="derivation-step-label">Integrate Both Sides</span></div>
+<div class="derivation-step"><span class="derivation-step-number">3</span><span class="derivation-step-label">Apply the FTC</span></div>
+<div class="derivation-step"><span class="derivation-step-number">4</span><span class="derivation-step-label">Rearrange Terms</span></div>
+</div>
+<div class="derivation-equation">
+<div class="equation-build" id="product-equation">
+<span class="lhs-slot">
+<span class="lhs-state lhs-product">\((uv)'\)</span>
+<span class="lhs-state lhs-integrated">
+<span class="build-addition integral-addition">\(\displaystyle \int_a^b\)</span>
+<span class="equation-term">\(\displaystyle (uv)'\)</span>
+<span class="build-addition dx-addition">\(\,dx\)</span>
+</span>
+<span class="lhs-state lhs-ftc">\(\displaystyle \left.uv\right|_a^b\)</span>
+</span>
+<span class="equation-operator">=</span>
+<span class="build-addition integral-addition">\(\displaystyle \int_a^b\)</span>
+<span class="equation-term">\(\displaystyle u'v\)</span>
+<span class="build-addition dx-addition">\(\,dx\)</span>
+<span class="equation-operator">+</span>
+<span class="build-addition integral-addition">\(\displaystyle \int_a^b\)</span>
+<span class="equation-term">\(\displaystyle uv'\)</span>
+<span class="build-addition dx-addition">\(\,dx\)</span>
+</div>
+<div aria-hidden="true" class="equation-final-state">
+<div class="math sm">
           \(\displaystyle
-          \int_a^b f\frac{dg}{dx}\,dx
+          \int_a^b uv'\,dx
           =
-          \left.fg\right|_a^b
+          \left.uv\right|_a^b
           -
-          \int_a^b \frac{df}{dx}g\,dx
+          \int_a^b u'v\,dx
           \)
         </div>
-      </div>
-    </div>
-
-    <p class="derivation-note" id="derivation-note">
+</div>
+</div>
+<p class="derivation-note" id="derivation-note">
       We begin with the product rule.
     </p>
-
-  </div>
-</section>
-
-<!-- SLIDE 9: APPLICATION MENU -->
-
-<section class="slide">
-  <div class="content">
-    <h2>Computing Integrals Using Integration by Parts</h2>
-
-    <ol class="application-options">
-      <li><a href="#" id="method1">Method 1: Using the IBP Formula</a></li>
-      <li><a href="#" id="method2">Method 2: Using the Tabular Method</a></li>
-    </ol>
-  </div>
-</section>
-
-<!-- SLIDE 10: METHOD 1 PROCEDURE -->
-
-<section class="slide procedure-slide">
-  <div class="content">
-
-<div class="method-kicker">Method 1: Using the IBP Formula</div>
-
-<h2>Procedure</h2>
-
-<ol class="procedure-list">
-  <li>
-    <strong>Identify a product.</strong>
-    Express the integrand as a product of two functions.
-
-    <div class="procedure-example">
-      For example:
-      \[
-        \int x\sin(x)\,dx,
-        \qquad
-        \int x^2e^x\,dx
-      \]
-    </div>
-  </li>
-
-  <li>
-    <strong>Choose \(u\) strategically.</strong>
-    Choose \(u\) so that successive derivatives simplify the expression,
-    or even better, it eventually becomes zero.
-
-    <div class="procedure-example">
-      A useful rule of thumb is <strong>LIATE</strong>:
-      <ul class="liate-list">
-        <li><strong>L</strong> — Logarithmic</li>
-        <li><strong>I</strong> — Inverse trigonometric</li>
-        <li><strong>A</strong> — Algebraic</li>
-        <li><strong>T</strong> — Trigonometric</li>
-        <li><strong>E</strong> — Exponential</li>
-      </ul>
-      For example, with \(x\sin(x)\), choose \(u=x\) and
-      \(dv=\sin(x)\,dx\).
-    </div>
-  </li>
-
-  <li>
-    <strong>Apply the formula and repeat if necessary.</strong>
-    Evaluate the resulting integral. If it can be simplified further
-    using integration by parts, repeat the process.
-  </li>
-</ol>
-
-<div class="formula final-formula procedure-formula">
-  <div class="math">
-    \(
-    \displaystyle
-    \underbrace{\int u\,dv}_{\text{Original integral}}
-    =
-    uv-
-    \underbrace{\int v\,du}_{\text{Simpler integral}}
-    \)
-  </div>
 </div>
+</section>
 
+<!-- SLIDE 9: INTEGRATION BY PARTS FORMULA -->
+<section class="slide ibp-formula-reference-slide">
+  <div class="content">
+    <div class="method-kicker">Integration by Parts (IBP)</div>
+    <h2>Integration by Parts Formula</h2>
+    <div class="ibp-reference-stack">
+      <div class="ibp-reference-item">
+        <div class="ibp-reference-label">Indefinite Integral</div>
+        <div class="math">\(\displaystyle \int u\,dv=uv-\int v\,du\)</div>
+      </div>
+      <div class="ibp-reference-item">
+        <div class="ibp-reference-label">Definite Integral</div>
+        <div class="math">\(\displaystyle \int_a^b u(x)v'(x)\,dx=\left[u(x)v(x)\right]_a^b-\int_a^b v(x)u'(x)\,dx\)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: APPLICATION MENU -->
+<section class="slide">
+<div class="content">
+<h2>Computing Integrals Using Integration by Parts</h2>
+<ol class="application-options">
+<li><a href="#" id="method1">Method 1: Using the IBP Formula</a></li>
+<li><a href="#" id="method2">Method 2: Using the Tabular Method</a></li>
+</ol>
+</div>
+</section>
+<!-- SLIDES 10–12: METHOD 1 PROCEDURE, ONE STEP PER SLIDE -->
+<section class="slide procedure-slide procedure-step-slide">
+<div class="content">
+<div class="method-kicker">Method 1: Using the IBP Formula</div>
+<div class="procedure-step-label"><span>01</span> STEP ONE</div>
+<h2>Identify a product</h2>
+<p class="procedure-intro">
+      Express the integrand as a product of two functions.
+    </p>
+<div class="procedure-example procedure-example-large">
+<strong>For example:</strong>
+<div class="math">
+        <div class="examples-inline">
+          <span>\(\displaystyle \int x\sin(x)\,dx\)</span>
+          <span>\(\displaystyle \int x^2e^x\,dx\)</span>
+          <span>\(\displaystyle \int x\cos(x)\,dx\)</span>
+        </div>
+      </div>
+</div>
+</div>
+</section>
+<section class="slide procedure-slide procedure-step-slide">
+<div class="content">
+<div class="method-kicker">Method 1: Using the IBP Formula</div>
+<div class="procedure-step-label"><span>02</span> STEP TWO</div>
+<h2>Choose \(u\) strategically</h2>
+<p class="procedure-intro">
+      Choose \(u\) so that successive derivatives simplify the expression,
+      or even better, it eventually becomes zero.
+    </p>
+<div class="procedure-example procedure-example-large">
+<strong>A useful rule of thumb is LIATE:</strong>
+<ul class="liate-list liate-list-large">
+<li><strong>L</strong> — Logarithmic</li>
+<li><strong>I</strong> — Inverse trigonometric</li>
+<li><strong>A</strong> — Algebraic</li>
+<li><strong>T</strong> — Trigonometric</li>
+<li><strong>E</strong> — Exponential</li>
+</ul>
+<p class="procedure-example-note">
+        For \(x\sin(x)\), choose \(u=x\) and \(dv=\sin(x)\,dx\).
+      </p>
+</div>
+</div>
+</section>
+<section class="slide procedure-slide procedure-step-slide">
+<div class="content">
+<div class="method-kicker">Method 1: Using the IBP Formula</div>
+<div class="procedure-step-label"><span>03</span> STEP THREE</div>
+<h2>Apply the formula and repeat if necessary</h2>
+<p class="procedure-intro">
+      Evaluate the resulting integral. If it can be simplified further
+      using integration by parts, repeat the process.
+    </p>
+<div class="formula final-formula procedure-formula procedure-formula-large">
+<div class="math">
+        \(
+          \displaystyle
+          \underbrace{\int u\,dv}_{\text{Original integral}}
+          =
+          uv-
+          \underbrace{\int v\,du}_{\text{Simpler integral}}
+        \)
+      </div>
+</div>
+</div>
+</section><section class="slide strategy-summary-slide">
+<div class="content">
+<div class="method-kicker">Method 1: Using the IBP Formula</div>
+<h2>Integration by Parts: The Strategy</h2>
+<ol class="strategy-summary-list">
+<li>
+<span class="strategy-summary-number">1</span>
+<div>
+<strong>Identify a product</strong>
+<p>Rewrite the integrand as a product of two functions.</p>
+</div>
+</li>
+<li>
+<span class="strategy-summary-number">2</span>
+<div>
+<strong>Choose \(u\) strategically — use LIATE</strong>
+<p>Logarithmic, Inverse trigonometric, Algebraic, Trigonometric, Exponential.</p>
+</div>
+</li>
+<li>
+<span class="strategy-summary-number">3</span>
+<div>
+<strong>Apply and repeat, if necessary</strong>
+<p>Use the integration by parts formula, then repeat if the new integral can be simplified further.</p>
+</div>
+</li>
+</ol>
 </div>
 </section>
 <!-- SLIDE 11 -->
-
-<section class="slide">
-  <div class="content">
-    <div class="method-kicker">Method 1: Using the IBP Formula</div>
-
-    <h2 class="example-title">Example: <span class="normal-weight">Compute</span> \(\int x\sin(x)\,dx\)</h2>
-
-    <div class="twomath">
-      <div class="mathcard">
-        <div class="label">Choose factors</div>
-        <div class="math">\(\displaystyle u=x\)</div>
-        <div class="math">\(\displaystyle dv=\sin(x)\,dx\)</div>
-      </div>
-
-      <div class="mathcard">
-        <div class="label">Differentiate / integrate</div>
-        <div class="math">\(\displaystyle du=dx\)</div>
-        <div class="math">\(\displaystyle v=-\cos(x)\)</div>
-      </div>
-    </div>
-
-    <p>
-      We differentiate the algebraic factor and integrate the
-      trigonometric factor.
-    </p>
-  </div>
+<section class="slide"><div class="method-kicker">Method 1: Using the IBP Formula</div><h2 class="example-title">Example: <span class="normal-weight">Compute</span> \(\int x\sin(x)\,dx\)</h2>
+<div class="method1-example-steps">
+<div class="method1-example-step">
+<div class="method1-example-number">1</div>
+<div class="method1-example-copy">
+<h3>Identify the product</h3>
+<p>The integrand is the product of two factors:</p>
+<div class="method1-example-math">\(\displaystyle x \quad\text{and}\quad \sin x\)</div>
+</div>
+</div>
+<div class="method1-example-step">
+<div class="method1-example-number">2</div>
+<div class="method1-example-copy">
+<h3>Choose \(u\) using LIATE</h3>
+<p>\(x\) is <strong>Algebraic</strong>, while \(\sin x\) is <strong>Trigonometric</strong>. Algebraic comes before Trigonometric in LIATE, so choose:</p>
+<div class="method1-example-math">\(\displaystyle u=x,\qquad dv=\sin x\,dx\)</div>
+</div>
+</div>
+<div class="method1-example-step">
+<div class="method1-example-number">3</div>
+<div class="method1-example-copy">
+<h3>Compute \(du\) and \(v\)</h3>
+<p>Differentiate \(u\) and integrate \(dv\):</p>
+<div class="method1-example-math">\(\displaystyle du=dx,\qquad v=-\cos x\)</div>
+<p class="method1-example-note">Now substitute these into \(\displaystyle \int u\,dv=uv-\int v\,du\) on the next slide.</p>
+</div>
+</div>
+</div>
+<div class="controls tabular-controls method1-reveal-controls">
+  <button class="primary" id="method1-step-next">Reveal first step</button>
+  <span class="tabular-instruction" id="method1-step-instruction">Click to reveal the example one step at a time.</span>
+</div>
 </section>
-
 <!-- SLIDE 12 -->
-
 <section class="slide">
-  <div class="content">
-    <div class="method-kicker">Method 1: Using the IBP Formula</div>
-    <h2>Compute!</h2>
-
-    <div class="ibp-recall" aria-label="Integration by parts variable reference">
-      <span class="ibp-recall-label">Recall</span>
-      <div class="math">\(u=x\)</div>
-      <div class="math">\(du=dx\)</div>
-      <div class="math">\(v=-\cos x\)</div>
-      <div class="math">\(dv=\sin x\,dx\)</div>
-    </div>
-
-    <div class="work steps" id="example">
-      <div class="step visible">
-        <span class="step-lhs">\(\displaystyle \int x\sin x\,dx\)</span>
-        <span class="step-equals">\(=\)</span>
-        <span class="step-rhs">\(\displaystyle x(-\cos x)-\int(-\cos x)\,dx\)</span>
-      </div>
-
-      <div class="step">
-        <span class="step-lhs step-empty" aria-hidden="true">\(\displaystyle \int x\sin x\,dx\)</span>
-        <span class="step-equals">\(=\)</span>
-        <span class="step-rhs">\(\displaystyle -x\cos x+\int\cos x\,dx\)</span>
-      </div>
-
-      <div class="step">
-        <span class="step-lhs step-empty" aria-hidden="true">\(\displaystyle \int x\sin x\,dx\)</span>
-        <span class="step-equals">\(=\)</span>
-        <span class="step-rhs final-answer">\(\displaystyle \color{#d2b5ff}{-x\cos x+\sin x+C}\)</span>
-      </div>
-    </div>
-
-    <div class="controls">
-      <button id="eprev" disabled>Previous</button>
-      <button class="primary" id="enext">Next step</button>
-    </div>
-  </div>
+<div class="content">
+<div class="method-kicker">Method 1: Using the IBP Formula</div>
+<h2>Compute!</h2>
+<div aria-label="Integration by parts variable reference" class="ibp-recall">
+<span class="ibp-recall-label">Recall</span>
+<div class="math">\(u=x\)</div>
+<div class="math">\(du=dx\)</div>
+<div class="math">\(v=-\cos x\)</div>
+<div class="math">\(dv=\sin x\,dx\)</div>
+</div>
+<div class="work steps" id="example">
+<div class="step visible">
+<span class="step-lhs">\(\displaystyle \int x\sin x\,dx\)</span>
+<span class="step-equals">\(=\)</span>
+<span class="step-rhs">\(\displaystyle x(-\cos x)-\int(-\cos x)\,dx\)</span>
+</div>
+<div class="step">
+<span aria-hidden="true" class="step-lhs step-empty">\(\displaystyle \int x\sin x\,dx\)</span>
+<span class="step-equals">\(=\)</span>
+<span class="step-rhs">\(\displaystyle -x\cos x+\int\cos x\,dx\)</span>
+</div>
+<div class="step">
+<span aria-hidden="true" class="step-lhs step-empty">\(\displaystyle \int x\sin x\,dx\)</span>
+<span class="step-equals">\(=\)</span>
+<span class="step-rhs final-answer">\(\displaystyle \color{#d2b5ff}{-x\cos x+\sin x+C}\)</span>
+</div>
+</div>
+<div class="controls">
+<button disabled="" id="eprev">Previous</button>
+<button class="primary" id="enext">Next step</button>
+</div>
+</div>
 </section>
+<!-- SLIDE 13: STRATEGY SUMMARY -->
 
-<!-- SLIDE 13 -->
-
+<!-- SLIDE 14: TABULAR METHOD INTRODUCTION -->
 <section class="slide tabular-overview">
-  <div class="content">
-    <div class="method-kicker">Method 2: Using the Tabular Method</div>
-
-    <h2 class="tabular-slide-title">Tabular Method</h2>
-
-    <div class="bigidea">
-      <strong>Big Idea:</strong> Organize repeated IBP into two columns.
+<div class="content">
+<div class="method-kicker">Method 2: Using the Tabular Method</div>
+<h2 class="tabular-slide-title">Tabular Method</h2>
+<div class="bigidea">
+<strong>Big Idea:</strong> Organize repeated IBP into two columns.
     </div>
-
-    <div class="tablewrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Sign</th>
-            <th>Differentiate</th>
-            <th>Integrate</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>\(+\)</td><td></td><td></td></tr>
-          <tr><td>\(-\)</td><td></td><td></td></tr>
-          <tr><td>\(+\)</td><td></td><td></td></tr>
-          <tr><td>\(-\)</td><td></td><td></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <ol>
-      <li>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Differentiate</th>
+<th>Integrate</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>\(+\)</td><td></td><td></td></tr>
+<tr><td>\(-\)</td><td></td><td></td></tr>
+<tr><td>\(+\)</td><td></td><td></td></tr>
+<tr><td>\(-\)</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li>
         Choose \(u\) so repeated differentiation eventually simplifies
         (ideally to zero).
       </li>
-      <li>
+<li>
         Choose \(dv\) so repeated integration is manageable.
       </li>
-      <li>
+<li>
         Start with \(+\), then alternate \(+,-,+,-,\ldots\);
         multiply along diagonals and add.
       </li>
-    </ol>
-  </div>
+</ol>
+</div>
 </section>
-
-<!-- SLIDE 14 -->
-
+<!-- SLIDE 15: TABULAR METHOD EXAMPLE -->
 <section class="slide tabular-example-slide">
-  <div class="content">
-    <div class="method-kicker">Method 2: Using the Tabular Method</div>
-    <h2 class="example-title">Example: \(\int x\sin(x)\,dx\)</h2>
-
-    <div class="tabular-example-layout">
-      <div class="tablewrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Sign</th>
-              <th>Differentiate</th>
-              <th>Integrate</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>\(+\)</td>
-              <td>\(x\)</td>
-              <td>\(\sin x\)</td>
-            </tr>
-            <tr>
-              <td>\(-\)</td>
-              <td>\(1\)</td>
-              <td>\(-\cos x\)</td>
-            </tr>
-            <tr>
-              <td>\(+\)</td>
-              <td>\(0\)</td>
-              <td>\(-\sin x\)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="tabular-calculation">
-        <div class="calculation-label">Multiply diagonally</div>
-
-        <div class="math sm">
+<div class="content">
+<div class="method-kicker">Method 2: Using the Tabular Method</div>
+<h2 class="example-title">Example: \(\int x\sin(x)\,dx\)</h2>
+<div class="tabular-example-layout">
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Differentiate</th>
+<th>Integrate</th>
+</tr>
+</thead>
+<tbody id="tabular-table-body">
+<tr class="tabular-reveal-row">
+<td>\(+\)</td>
+<td><span class="tabular-value">\(x\)</span></td>
+<td><span class="tabular-value">\(\sin x\)</span></td>
+</tr>
+<tr class="tabular-reveal-row">
+<td>\(-\)</td>
+<td><span class="tabular-value">\(1\)</span></td>
+<td><span class="tabular-value">\(-\cos x\)</span></td>
+</tr>
+<tr class="tabular-reveal-row">
+<td>\(+\)</td>
+<td><span class="tabular-value">\(0\)</span></td>
+<td><span class="tabular-value">\(-\sin x\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-hidden="true" class="tabular-calculation" id="tabular-calculation">
+<div class="calculation-label">Multiply diagonally</div>
+<div class="math sm">
           \(
           \displaystyle
           (+)\,x(-\cos x)+(-)\,1(-\sin x)
@@ -1737,35 +2132,32 @@ footer {
           -x\cos x+\sin x+C
           \)
         </div>
-
-        <div class="formula final-formula">
-          <div class="math sm">
+<div class="formula final-formula">
+<div class="math sm">
             \(\displaystyle \int x\sin(x)\,dx=-x\cos(x)+\sin(x)+C\)
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="progress">
-    <span id="bar"></span>
-  </div>
-
-  <span class="hint">← → or space to navigate</span>
-
-  <div class="nav">
-    <button id="back" aria-label="Previous slide">←</button>
-    <span class="count" id="count">1 / 14</span>
-    <button class="primary" id="next" aria-label="Next slide">→</button>
-  </div>
-</footer>
-
 </div>
-
+</div>
+</div>
+<div class="controls tabular-controls">
+<button class="primary" id="tabular-row-next">Reveal first row</button>
+<span class="tabular-instruction" id="tabular-instruction">Click to reveal the table one row at a time.</span>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="progress">
+<span id="bar"></span>
+</div>
+<span class="hint">← → or space to navigate</span>
+<div class="nav">
+<button aria-label="Previous slide" id="back">←</button>
+<span class="count" id="count">1 / 18</span>
+<button aria-label="Next slide" class="primary" id="next">→</button>
+</div>
+</footer>
+</div>
 <script>
 window.MathJax = {
   tex: {
@@ -1776,9 +2168,7 @@ window.MathJax = {
   startup: { typeset: false }
 };
 </script>
-
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
+<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <script>
 window.addEventListener('load', () => {
   if (window.MathJax && MathJax.typesetPromise) {
@@ -1786,16 +2176,16 @@ window.addEventListener('load', () => {
   }
 });
 </script>
-
 <script>
 (() => {
   const slides = [...document.querySelectorAll('.slide')];
 
-  // Slides 5–8 share one derivation slide; slide 9 is the application menu.
+  // Slides 5–8 share one derivation slide; the procedure now has
+  // a formula reference slide follows the derivation; the Method 1 worked example and tabular method include staged reveals.
   const pageToSlide = [
     0, 1, 2, 3,
     4, 4, 4, 4,
-    5, 6, 7, 8, 9, 10
+    5, 6, 7, 8, 9, 10, 11, 12, 13, 14
   ];
 
   const totalPages = pageToSlide.length;
@@ -1928,6 +2318,22 @@ window.addEventListener('load', () => {
       return;
     }
 
+    if (currentPage === 14 && method1StepsRevealed < method1ExampleSteps.length) {
+      method1StepInstruction.textContent = 'Reveal all three steps before moving on to the calculation.';
+      return;
+    }
+
+    if (currentPage === 17 && tabularRowsRevealed < tabularRows.length) {
+      tabularInstruction.textContent = 'Reveal all three table rows before showing the calculation.';
+      return;
+    }
+    if (currentPage === 17 && !tabularCalculationRevealed) {
+      tabularCalculationRevealed = true;
+      tabularCalculation.classList.add('revealed');
+      tabularCalculation.setAttribute('aria-hidden', 'false');
+      return;
+    }
+
     go(currentPage + 1);
   }
 
@@ -1936,14 +2342,49 @@ window.addEventListener('load', () => {
 
   document.getElementById('next').onclick = nextPage;
 
+  const method1ExampleSteps = [...document.querySelectorAll('.method1-example-step')];
+  const method1StepNext = document.getElementById('method1-step-next');
+  const method1StepInstruction = document.getElementById('method1-step-instruction');
+  let method1StepsRevealed = 0;
+
+  method1StepNext.onclick = () => {
+    if (method1StepsRevealed >= method1ExampleSteps.length) return;
+    method1ExampleSteps[method1StepsRevealed].classList.add('revealed');
+    method1StepsRevealed += 1;
+    method1StepNext.textContent = method1StepsRevealed < method1ExampleSteps.length
+      ? 'Reveal next step' : 'All steps revealed';
+    method1StepNext.disabled = method1StepsRevealed === method1ExampleSteps.length;
+    method1StepInstruction.textContent = method1StepsRevealed < method1ExampleSteps.length
+      ? `Step ${method1StepsRevealed} of ${method1ExampleSteps.length} revealed. Continue to the next step.`
+      : 'All three steps are visible. Press the deck’s Next arrow to continue to the calculation.';
+  };
+
+  const tabularRows = [...document.querySelectorAll('#tabular-table-body .tabular-reveal-row')];
+  const tabularRowNext = document.getElementById('tabular-row-next');
+  const tabularInstruction = document.getElementById('tabular-instruction');
+  const tabularCalculation = document.getElementById('tabular-calculation');
+  let tabularRowsRevealed = 0;
+  let tabularCalculationRevealed = false;
+
+  tabularRowNext.onclick = () => {
+    if (tabularRowsRevealed >= tabularRows.length) return;
+    tabularRows[tabularRowsRevealed].classList.add('revealed');
+    tabularRowsRevealed += 1;
+    tabularRowNext.textContent = tabularRowsRevealed < tabularRows.length ? 'Reveal next row' : 'Table complete';
+    tabularRowNext.disabled = tabularRowsRevealed === tabularRows.length;
+    tabularInstruction.textContent = tabularRowsRevealed < tabularRows.length
+      ? `Row ${tabularRowsRevealed} of ${tabularRows.length} revealed. Continue to the next row.`
+      : 'The table is complete. Press the deck’s Next arrow to reveal the calculation.';
+  };
+
   document.getElementById('method1').onclick = (event) => {
     event.preventDefault();
-    go(9);
+    go(10);
   };
 
   document.getElementById('method2').onclick = (event) => {
     event.preventDefault();
-    go(12);
+    go(16);
   };
 
   document.addEventListener('keydown', event => {
@@ -2014,6 +2455,5 @@ window.addEventListener('load', () => {
   go(0);
 })();
 </script>
-
 </body>
 </html>
